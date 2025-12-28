@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Pokédex</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <body>
+    <div id="loader-wrapper">
+        <div class="pokeball-loader"></div>
+        <p class="loading-text">Catching 'em all...</p>
+    </div>
+
+    <header>
+        <h1>Pokédex</h1>
+        <div class="header-controls">
+            <div class="search-wrapper">
+                <input type="text" id="search" placeholder="Search Pokémon...">
+            </div>
+            <button id="theme-toggle">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <div class="pokedex-container" id="pokedex-container">
+        </div>
+
+    <div id="pokemon-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-name">Pokemon Name</h2>
+                <span id="modal-id">#000</span>
+            </div>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="Pokemon Image">
+                <div class="modal-stats">
+                    <p><strong>Height:</strong> <span id="modal-height"></span> m</p>
+                    <p><strong>Weight:</strong> <span id="modal-weight"></span> kg</p>
+                    
+                    <div class="stat-bar">
+                        <label>HP</label>
+                        <div class="progress-bg"><div id="modal-hp" class="progress-fill"></div></div>
+                    </div>
+                    <div class="stat-bar">
+                        <label>Attack</label>
+                        <div class="progress-bg"><div id="modal-attack" class="progress-fill"></div></div>
+                    </div>
+                    <div class="stat-bar">
+                        <label>Defense</label>
+                        <div class="progress-bg"><div id="modal-defense" class="progress-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

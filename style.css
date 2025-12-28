@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+:root {
+    --bg-gradient: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+    --header-bg: rgba(255, 255, 255, 0.4);
+    --text-main: #555;
+    --text-sec: #888;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-hover: #fff;
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --modal-bg: white;
+    --modal-overlay: rgba(142, 197, 252, 0.3);
+}
+
+
+body.dark-mode {
+    --bg-gradient: linear-gradient(120deg, #2b1055 0%, #7597de 100%);
+    --header-bg: rgba(20, 20, 20, 0.6);
+    --text-main: #fff;
+    --text-sec: #ccc;
+    --card-bg: rgba(40, 40, 40, 0.9);
+    --card-hover: #333;
+    --input-bg: rgba(60, 60, 60, 0.8);
+    --modal-bg: #2d2d2d;
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    background: var(--bg-gradient);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* --- Header --- */
+header {
+    text-align: center;
+    padding: 20px;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 3.5rem; 
+    font-weight: 800;
+    margin-bottom: 15px;
+    
+    
+    background: linear-gradient(
+        to right, 
+        #ffcb05 20%, 
+        #ff5e5e 40%, 
+        #d091ff 60%, 
+        #4d96ff 80%, 
+        #ffcb05 100%
+    );
+    background-size: 200% auto;
+    
+    /* Clip background to text so only letters are colored */
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* The Animation */
+    animation: shine 3s linear infinite;
+    
+    /* Remove the old text-shadow or it looks messy with transparent text */
+    text-shadow: none; 
+}
+
+/* Add the Keyframes at the bottom of your CSS file */
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Controls Container (Search + Button) */
+.header-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+}
+
+.search-wrapper {
+    flex: 1;
+    max-width: 400px; /* Search bar won't stretch too wide */
+}
+
+#search {
+    background-color: var(--input-bg);
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 15px 30px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    outline: none;
+    color: var(--text-main);
+}
+
+#theme-toggle {
+    background-color: var(--card-bg);
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 12px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-main);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-family: 'Quicksand', sans-serif;
+    white-space: nowrap; /* Prevents text breaking */
+}
+
+#theme-toggle:hover {
+    transform: scale(1.05);
+}
+
+/* --- Grid Container --- */
+.pokedex-container {
+    display: grid;
+    /* This automatically puts 1 card on mobile, 2 on tablet, 3+ on desktop */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Pokemon Card --- */
+.pokemon-card {
+    background-color: var(--card-bg);
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-8px);
+    background-color: var(--card-hover);
+}
+
+.img-container {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-container img {
+    width: 90%;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+.number {
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #888;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.name {
+    font-size: 1.4rem;
+    text-transform: capitalize;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+.type {
+    font-size: 0.95rem;
+    text-transform: capitalize;
+    color: var(--text-sec);
+}
+
+/* --- Modal (Pop-up) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-overlay);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Prevents modal touching screen edges */
+}
+
+.modal-content {
+    background: var(--modal-bg);
+    color: var(--text-main);
+    padding: 30px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-sec);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#modal-img {
+    width: 150px;
+    margin-bottom: 20px;
+}
+
+.stat-bar {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 0.85rem;
+}
+
+.stat-bar label {
+    width: 50px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-sec);
+}
+
+.progress-bg {
+    flex-grow: 1;
+    background-color: #eee;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    width: 0%;
+    transition: width 0.6s ease;
+}
+
+/* Colors for stats */
+#modal-hp { background: #ffadad; }
+#modal-attack { background: #ffd6a5; }
+#modal-defense { background: #a0c4ff; }
+
+
+/* =========================================
+   MEDIA QUERIES (The Mobile Magic Code)
+   ========================================= */
+
+@media (max-width: 600px) {
+    /* 1. Shrink Header Text */
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    /* 2. Stack Search and Button cleanly */
+    .header-controls {
+        flex-direction: column; /* Stack them vertically */
+        gap: 10px;
+        width: 100%;
+    }
+
+    .search-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #theme-toggle {
+        width: 100%; /* Full width button on mobile */
+    }
+
+    /* 3. Adjust Grid Padding */
+    .pokedex-container {
+        padding: 20px; /* Less empty space on sides */
+        gap: 15px;
+    }
+
+    /* 4. Make Modal fit better */
+    .modal-content {
+        padding: 20px;
+        width: 90%;
+    }
+
+    #modal-img {
+        width: 120px; /* Smaller image on modal */
+    }
+    
+    .name {
+        font-size: 1.2rem; /* Slightly smaller card text */
+    }
+}
+
+/* Full screen overlay */
+#loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-gradient); /* Matches your theme background */
+    z-index: 9999; /* On top of everything */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease; /* Smooth fade out */
+}
+
+/* The CSS Pokeball */
+.pokeball-loader {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    border: 4px solid #333;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    
+    /* Paint the top half red */
+    background: linear-gradient(
+        to bottom,
+        #ff5e5e 0%,
+        #ff5e5e 48%,
+        #333 48%, 
+        #333 52%,
+        white 52%, 
+        white 100%
+    );
+    
+    animation: spin 1s linear infinite; /* Spin forever */
+}
+
+/* The center button of the Pokeball */
+.pokeball-loader::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 25px;
+    height: 25px;
+    background-color: white;
+    border: 4px solid #333;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 1px;
+    animation: pulse 1.5s ease infinite;
+}
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
